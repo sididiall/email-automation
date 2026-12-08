@@ -1,0 +1,9 @@
+processus;segment;frequence;volume_mois;exceptions_pourcent;regles_explicites;csf;tsf;sf;investissement_fcfa;gain_mensuel_fcfa;note
+Qualification des demandes entrantes;recrutement;quotidienne;120;10;oui;5;4;4;900000;250000;Repondre vite aux candidats, la demande qui reste sans suite est perdue
+Planification des entretiens;recrutement;quotidienne;80;20;oui;4;4;4;700000;150000;Cas limite, taux d exceptions a la borne
+Redaction des contrats et promesses;recrutement;hebdomadaire;30;12;oui;4;3;3;600000;120000;docgen deja construit, gain rapide
+Relance des pieces manquantes;comptabilite;hebdomadaire;200;25;oui;5;4;3;800000;220000;Coeur du metier comptable mais exceptions elevees
+Rapprochement bancaire;comptabilite;mensuelle;40;15;non;4;3;2;1200000;300000;Regles variables selon le client
+Generation des quittances;immobilier;mensuelle;300;5;oui;4;5;5;500000;180000;Lot mensuel a fort volume, docgen deja construit
+Suivi des loyers impayes;immobilier;hebdomadaire;60;15;oui;5;4;4;650000;200000;Impaye recupere vaut plusieurs mois d abonnement
+Synthese de veille concurrentielle;transverse;hebdomadaire;20;30;non;2;3;3;400000;60000;Jugement fort, regles non explicites

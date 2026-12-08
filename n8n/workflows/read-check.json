@@ -1,0 +1,55 @@
+{
+	"_note": "T06 lecture seule, 1 mail/boite, preuve no-write. Credentials UI : Gmail OAuth2 readonly, Outlook OAuth2 Mail.Read, IMAP contact@.",
+	"name": "read-check (no-write proof)",
+	"nodes": [
+		{
+			"name": "Schedule 6h",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"position": [0, 0],
+			"parameters": {
+				"rule": { "interval": [{ "field": "hours", "hoursInterval": 6 }] }
+			}
+		},
+		{
+			"name": "Gmail list 1",
+			"type": "n8n-nodes-base.gmail",
+			"position": [220, -120],
+			"parameters": { "operation": "getAll", "limit": 1 },
+			"credentials": { "gmailOAuth2Api": "GMAIL_READONLY" }
+		},
+		{
+			"name": "Outlook list 1",
+			"type": "n8n-nodes-base.microsoftOutlook",
+			"position": [220, 0],
+			"parameters": { "operation": "getAll", "limit": 1 },
+			"credentials": { "microsoftOutlookOAuth2Api": "OUTLOOK_READ" }
+		},
+		{
+			"name": "IMAP contact list 1",
+			"type": "n8n-nodes-base.emailReadImap",
+			"position": [220, 120],
+			"parameters": { "mailbox": "INBOX", "options": { "limit": 1 } },
+			"credentials": { "imap": "CONTACT_IMAP" }
+		},
+		{
+			"name": "Log sujets + no-write",
+			"type": "n8n-nodes-base.code",
+			"position": [460, 0],
+			"parameters": {
+				"jsCode": "return items.map(i => ({ json: { mailbox: i.json.mailbox ?? 'n/a', subject: i.json.subject ?? '(sans sujet)' } }));"
+			}
+		}
+	],
+	"connections": {
+		"Schedule 6h": {
+			"main": [
+				[{ "node": "Gmail list 1" }],
+				[{ "node": "Outlook list 1" }],
+				[{ "node": "IMAP contact list 1" }]
+			]
+		},
+		"Gmail list 1": { "main": [[{ "node": "Log sujets + no-write" }]] },
+		"Outlook list 1": { "main": [[{ "node": "Log sujets + no-write" }]] },
+		"IMAP contact list 1": { "main": [[{ "node": "Log sujets + no-write" }]] }
+	}
+}

@@ -1,0 +1,5 @@
+regle;conditions;action;defaut
+R1;diplome=oui|experience=3ans_et_plus;entretien_prioritaire;
+R2;diplome=oui|experience=moins_3ans;entretien_standard;
+R3;diplome=non|experience=3ans_et_plus;test_technique_avant_entretien;
+R4;;revue_manuelle_par_recruteur;oui

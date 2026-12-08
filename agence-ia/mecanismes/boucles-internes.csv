@@ -1,0 +1,10 @@
+boucle;domaine;frequence;recopie;risque;minutes;automatise
+Recap et stats hebdomadaires;reporting;quotidienne;non;faible;1;oui
+Qualification des demandes entrantes;generation de leads;hebdomadaire;oui;eleve;15;non
+Mise a jour des fiches Twenty apres echange;crm;hebdomadaire;oui;moyen;10;non
+Production des devis;administration;mensuelle;oui;eleve;45;non
+Facturation et relances de paiement;administration;mensuelle;oui;eleve;30;non
+Comptes rendus de reunion client;administration;hebdomadaire;non;moyen;20;non
+Reporting client mensuel;reporting;mensuelle;oui;moyen;60;non
+Veille concurrentielle;reporting;hebdomadaire;oui;faible;30;non
+Diffusion des contenus;diffusion multicanale;hebdomadaire;oui;moyen;25;non

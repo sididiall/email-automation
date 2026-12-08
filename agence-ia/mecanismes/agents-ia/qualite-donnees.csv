@@ -1,0 +1,4 @@
+jeu_donnees;segment;exactitude;completude;coherence;actualite;validite;unicite;volume_lignes;note
+Quittances et appels de loyer;immobilier;98;97;96;95;99;100;300;Produit par docgen, champs obligatoires tous presents
+Demandes d entree recrutement;recrutement;92;88;90;96;94;97;120;Formulaires libres, completude faible sur le champ poste
+Pieces comptables clients;comptabilite;85;78;82;90;88;92;450;Pieces recues par mail et WhatsApp, formats heterogenes

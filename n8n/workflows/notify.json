@@ -1,0 +1,37 @@
+{
+	"_note": "T13 : push Telegram par urgent, sans PII (id+classe+boite). Credential Telegram API (token BotFather).",
+	"name": "notify telegram",
+	"nodes": [
+		{
+			"name": "Postgres trigger urgents",
+			"type": "n8n-nodes-base.postgresTrigger",
+			"position": [0, 0],
+			"parameters": { "table": "urgents", "event": "insert" },
+			"credentials": { "postgres": "N8N_PG" }
+		},
+		{
+			"name": "Message sans PII",
+			"type": "n8n-nodes-base.code",
+			"position": [220, 0],
+			"parameters": {
+				"jsCode": "return [{ json: { text: `Nouvel urgent [${$json.classe}] boite ${$json.mailbox} — a valider sur le dashboard.` } }];"
+			}
+		},
+		{
+			"name": "Send Telegram",
+			"type": "n8n-nodes-base.telegram",
+			"position": [440, 0],
+			"parameters": {
+				"operation": "sendMessage",
+				"chatId": "={{ $vars.TELEGRAM_CHAT_ID }}",
+				"text": "={{ $json.text }}",
+				"options": { "retryOnFail": true, "maxTries": 3 }
+			},
+			"credentials": { "telegramApi": "TELEGRAM_BOT" }
+		}
+	],
+	"connections": {
+		"Postgres trigger urgents": { "main": [[{ "node": "Message sans PII" }]] },
+		"Message sans PII": { "main": [[{ "node": "Send Telegram" }]] }
+	}
+}

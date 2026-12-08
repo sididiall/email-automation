@@ -1,0 +1,21 @@
+horodatage;duree_ms;tokens;statut;modele;cache
+2026-11-01 08:02:11;900;420;succes;leger;non
+2026-11-01 08:14:37;1100;480;succes;leger;non
+2026-11-01 08:26:02;1200;510;succes;leger;non
+2026-11-01 08:41:55;1300;540;succes;leger;non
+2026-11-01 09:03:18;1400;600;succes;leger;non
+2026-11-01 09:22:41;1500;640;escalade;puissant;non
+2026-11-01 09:47:09;1600;700;succes;leger;non
+2026-11-01 10:05:33;1700;720;succes;leger;oui
+2026-11-01 10:31:12;1800;760;succes;leger;non
+2026-11-01 10:58:46;1900;800;succes;leger;non
+2026-11-01 11:20:04;2000;860;succes;leger;non
+2026-11-01 11:44:29;2200;900;echec;puissant;non
+2026-11-01 12:09:51;2400;980;succes;puissant;non
+2026-11-01 13:35:16;2600;1040;succes;puissant;non
+2026-11-01 14:02:38;3000;1180;escalade;puissant;non
+2026-11-01 14:38:07;3400;1260;succes;puissant;non
+2026-11-01 15:11:22;4200;1420;succes;puissant;non
+2026-11-01 15:47:45;5600;1560;escalade;puissant;non
+2026-11-01 16:19:03;6800;1720;succes;puissant;non
+2026-11-01 16:52:30;7100;1800;echec;puissant;non

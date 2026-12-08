@@ -1,0 +1,57 @@
+{
+	"_note": "T07/T08 : spam vers corbeille, routage par classe, classifier LLM vers tables urgents/actions. Regles lues depuis priority-rules.json.",
+	"name": "triage + routage",
+	"nodes": [
+		{
+			"name": "IMAP trigger",
+			"type": "n8n-nodes-base.emailReadImap",
+			"position": [0, 0],
+			"parameters": { "mailbox": "INBOX", "options": {} },
+			"credentials": { "imap": "CONTACT_IMAP" }
+		},
+		{
+			"name": "Filtre spam",
+			"type": "n8n-nodes-base.if",
+			"position": [220, 0],
+			"parameters": {
+				"conditions": {
+					"string": [
+						{
+							"value1": "={{ $json.subject }}",
+							"operation": "contains",
+							"value2": "loterie"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Spam → corbeille",
+			"type": "n8n-nodes-base.email",
+			"position": [440, -120],
+			"parameters": { "operation": "move", "mailbox": "Trash" }
+		},
+		{
+			"name": "Classe LLM",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"position": [440, 120],
+			"parameters": {
+				"prompt": "Classe ce mail (sujet+extrait) en : prospect, expiration, facture, incident, info. Réponds JSON {classe, brouillon}."
+			}
+		},
+		{
+			"name": "Insert urgent/action",
+			"type": "n8n-nodes-base.postgres",
+			"position": [660, 120],
+			"parameters": { "operation": "insert", "table": "urgents" },
+			"credentials": { "postgres": "N8N_PG" }
+		}
+	],
+	"connections": {
+		"IMAP trigger": { "main": [[{ "node": "Filtre spam" }]] },
+		"Filtre spam": {
+			"main": [[{ "node": "Spam → corbeille" }], [{ "node": "Classe LLM" }]]
+		},
+		"Classe LLM": { "main": [[{ "node": "Insert urgent/action" }]] }
+	}
+}
