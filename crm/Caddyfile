@@ -1,0 +1,7 @@
+# Caddyfile — reverse-proxy EspoCRM sur crm.neotechlab.tech
+# Plus besoin de WSJWS / websocket service pour le MVP : on garde le socle minimal.
+# Le websocket EspoCRM (chat en temps réel) peut être ajouté en phase 2.
+
+crm.neotechlab.tech {
+    reverse_proxy espocrm:80
+}

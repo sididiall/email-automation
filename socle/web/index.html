@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>neotechlab — socle leads</title>
+  <style>
+    :root { --bg: #0f1115; --card: #171a21; --border: #2a2f3a; --text: #e6e8eb; --muted: #8a93a3; --accent: #5b8cff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 40px 16px; }
+    main { width: 100%; max-width: 460px; }
+    h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+    p.sub { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+    form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: grid; gap: 14px; }
+    label { font-size: 13px; font-weight: 500; color: var(--muted); display: grid; gap: 6px; }
+    input, textarea, select { background: #0f1115; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 9px 11px; font-size: 14px; width: 100%; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .check { display: flex; align-items: center; gap: 8px; color: var(--text); }
+    .check input { width: auto; }
+    button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button:hover { filter: brightness(1.1); }
+    #result { font-size: 13px; border-radius: 8px; padding: 12px; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, "Cascadia Code", monospace; }
+    #result.ok { background: #10241a; border: 1px solid #1f5c3d; color: #7ce3a8; }
+    #result.err { background: #2a1015; border: 1px solid #6b2733; color: #ff9daa; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>neotechlab — socle leads</h1>
+    <p class="sub">Interface de test de <code>POST /api/lead</code> · données persistées dans SQLite (<code>data/leads.db</code>)</p>
+
+    <form id="leadForm">
+      <label>Nom *
+        <input name="name" required placeholder="Marie Dupont">
+      </label>
+      <label>Email *
+        <input name="email" type="email" required placeholder="marie@example.com">
+      </label>
+      <label>Téléphone
+        <input name="phone" placeholder="+33 6 12 34 56 78">
+      </label>
+      <label>Source
+        <select name="source">
+          <option value="">— choisir —</option>
+          <option value="form-contact">Form contact</option>
+          <option value="form-devis">Form devis</option>
+          <option value="site-web">Site web</option>
+          <option value="autre">Autre</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" rows="3" placeholder="Votre demande..."></textarea>
+      </label>
+      <label class="check">
+        <input name="consent" type="checkbox" checked>
+        Consentement RGPD (traitement de la demande)
+      </label>
+      <button type="submit">Envoyer le lead</button>
+    </form>
+
+    <div id="result" hidden></div>
+  </main>
+
+  <script>
+    const form = document.getElementById('leadForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const payload = {
+        name: fd.get('name'),
+        email: fd.get('email'),
+        phone: fd.get('phone') || null,
+        source: fd.get('source') || null,
+        message: fd.get('message') || null,
+        consent: fd.get('consent') === 'on',
+      };
+
+      result.hidden = true;
+      try {
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        result.hidden = false;
+        result.className = res.ok ? 'ok' : 'err';
+        result.textContent = res.ok
+          ? `✔ ${res.status} — lead #${data.lead.id} enregistré (${data.lead.created_at})`
+          : `✘ ${res.status} — ${data.errors.join('\n')}`;
+        if (res.ok) form.reset();
+      } catch (err) {
+        result.hidden = false;
+        result.className = 'err';
+        result.textContent = `Erreur réseau : ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

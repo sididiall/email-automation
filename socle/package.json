@@ -1,0 +1,21 @@
+{
+	"name": "neotechlab-socle",
+	"version": "0.1.0",
+	"description": "Socle neotechlab - ingestion de leads en local (SQLite), adaptateur futur pour EspoCRM/Hermes",
+	"type": "module",
+	"main": "src/server.js",
+	"scripts": {
+		"start": "node src/server.js",
+		"dev": "node --watch src/server.js",
+		"check": "node --test test-twenty.js"
+	},
+	"dependencies": {
+		"@fastify/rate-limit": "^10.3.0",
+		"better-sqlite3": "^11.3.0",
+		"dotenv": "^17.4.2",
+		"fastify": "^5.12.5"
+	},
+	"allowScripts": {
+		"better-sqlite3@11.10.0": true
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"name": "neotechlab-lead-bridge",
+	"version": "1.0.0",
+	"type": "module",
+	"description": "Mini-endpoint de capture: formulaire front => API EspoCRM => Hermes",
+	"main": "index.js",
+	"scripts": {
+		"start": "node index.js"
+	},
+	"dependencies": {
+		"express": "^4.19.2",
+		"express-rate-limit": "^8.7.0"
+	}
+}

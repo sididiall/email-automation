@@ -1,0 +1,22 @@
+# docker-compose.override.yml — Ajoute le pont de capture dans le même réseau
+# Activé automatiquement par `docker compose up -d` tant qu'il est présent.
+# Caddy route `/api/*` vers le bridge (voir Caddyfile.override).
+
+services:
+  lead-bridge:
+    build: ./bridge
+    container_name: lead-bridge
+    restart: always
+    environment:
+      # Interne au reseau compose : passe par Caddy en URL publique
+      # re-routerait /api/* vers le bridge lui-meme (boucle = 502).
+      ESPOCRM_URL: "http://espocrm"
+      ESPOCRM_USERNAME: ${ESPOCRM_API_USERNAME}
+      ESPOCRM_PASSWORD: ${ESPOCRM_API_PASSWORD}
+      HERMES_HOOK_URL: ${HERMES_HOOK_URL:-}
+      HERMES_WEBHOOK_SECRET: ${HERMES_WEBHOOK_SECRET:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      TRUSTED_PROXY_ADDR: ${TRUSTED_PROXY_ADDR:-}
+    networks:
+      # Reseau par defaut du projet : c'est la que vit `espocrm`.
+      - default

@@ -1,0 +1,79 @@
+# docker-compose.yml — EspoCRM + Caddy (HTTPS auto)
+# Cible : VPS Hostinger 72.61.193.251 — domaine crm.neotechlab.tech
+# docker-mailserver n'occupe QUE les ports mail (smtp :25/:587/:465, imap :993, pop3 :995)
+# => Caddy prend 80/443 sans conflit.
+
+services:
+
+  # --- Reverse-proxy + TLS automatique (Let's Encrypt) ---
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy-data:/data
+      - caddy-config:/config
+    environment:
+      - ACME_AGREE=true
+
+  # --- Base de données (MariaDB) ---
+  espocrm-db:
+    image: mariadb:latest
+    container_name: espocrm-db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - espocrm-db:/var/lib/mysql
+    restart: always
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 20s
+      start_period: 10s
+      timeout: 10s
+      retries: 3
+
+  # --- Application EspoCRM ---
+  espocrm:
+    image: espocrm/espocrm:latest
+    container_name: espocrm
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Mysql
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${DB_PASSWORD}
+      ESPOCRM_ADMIN_USERNAME: ${ESPOCRM_ADMIN_USERNAME}
+      ESPOCRM_ADMIN_PASSWORD: ${ESPOCRM_ADMIN_PASSWORD}
+      ESPOCRM_SITE_URL: "https://crm.neotechlab.tech"
+    volumes:
+      - espocrm:/var/www/html
+    restart: always
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    expose:
+      - 80
+
+  # --- Daemon (taches en arriere-plan / scheduled) ---
+  espocrm-daemon:
+    image: espocrm/espocrm:latest
+    container_name: espocrm-daemon
+    volumes:
+      - espocrm:/var/www/html
+    restart: always
+    depends_on:
+      - espocrm
+    entrypoint: docker-daemon.sh
+
+volumes:
+  espocrm-db:
+  espocrm:
+  caddy-data:
+  caddy-config:

@@ -11,6 +11,8 @@ multi-boîtes, brouillons à valider, zéro envoi automatique.
 | `agence-ia/`        | documentation du chantier : synthèse, mécanismes, références                                                   |
 | `n8n/`              | workflows n8n (`triage`, `read-check`, `notify`)                                                               |
 | `infra/`            | déploiement (`DEPLOY.md`, `docker-compose.yml`)                                                                |
+| `socle/`            | socle Twenty CRM : serveur local, page web, tests (`test.js`, `test-twenty.js`)                                |
+| `crm/`              | bridge de capture EspoCRM : formulaire front vers API Lead (`bridge/`), Caddy, compose                         |
 
 ## Installation
 

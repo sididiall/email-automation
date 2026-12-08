@@ -1,0 +1,19 @@
+# Caddyfile.override — Route /api vers le pont de capture
+# À fusionner avec le Caddyfile principal (même bloc serveur).
+
+crm.neotechlab.tech {
+    reverse_proxy espocrm:80
+
+    # Pont de capture (Option A) — formulaire front => API Lead.
+    # Chemin etroit : EspoCRM garde son /api/v1/* et le bridge ne se
+    # re-route jamais lui-meme (boucle = 502 permanent).
+    handle /api/lead* {
+        reverse_proxy lead-bridge:7180 {
+            # L'X-Forwarded-For entrant est ignore et remplace par l'IP TCP
+            # reelle du client : sans ca, n'importe qui peut y ecrire la valeur
+            # de son choix et contourner la limite de 20 req/min (vuln-0018),
+            # meme avec TRUSTED_PROXY_ADDR correctement renseigne cote bridge.
+            header_up X-Forwarded-For {remote_host}
+        }
+    }
+}
